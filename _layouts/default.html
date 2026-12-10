@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="{{ '/' | relative_url }}">Kuda</a>
+  <nav aria-label="Main">
+    <a href="{{ '/#projects' | relative_url }}">Projects</a>
+    <a href="{{ '/#certifications' | relative_url }}">Certifications</a>
+    <a href="{{ '/#blog' | relative_url }}">Blog</a>
+    <a href="{{ '/#about' | relative_url }}">About</a>
+    <a href="https://github.com/Kel202">GitHub</a>
+    <a href="https://medium.com/@kudakamz10">Medium</a>
+    <a href="https://www.linkedin.com/in/kelvin-kudakwashe/">LinkedIn</a>
+  </nav>
+</div></header>
+<main>{{ content }}</main>
+<footer><div class="wrap">© {{ 'now' | date: '%Y' }} Kuda · Cloud engineering and security portfolio · <a href="mailto:kudakamz10@gmail.com">kudakamz10@gmail.com</a></div></footer>
+</body>
+</html>

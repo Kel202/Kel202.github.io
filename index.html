@@ -1,0 +1,86 @@
+---
+layout: default
+---
+<section class="hero"><div class="wrap">
+  <p class="kicker">Cloud Engineer · Cloud Security · Cloud Support · South Africa</p>
+  <h1>Cloud engineering and security, built as code.</h1>
+  <p class="lede">I'm Kuda, an AWS Certified Cloud Practitioner with a BCom in Informatics (Information Systems) and six months of Google Cloud training through the Andela program. I build, secure and support cloud environments on AWS and Azure with Terraform, and document each project here.</p>
+  <p class="btns"><a class="btn fill" href="#projects">See my projects</a><a class="btn" href="#blog">Read the blog</a><a class="btn" href="{{ '/cv.pdf' | relative_url }}">Download CV</a></p>
+</div></section>
+
+<div class="stats"><div class="wrap">
+  <div><b>3</b><span>Portfolio projects</span></div>
+  <div><b>2</b><span>Clouds: AWS and Azure</span></div>
+  <div><b>100%</b><span>Infrastructure as Code</span></div>
+</div></div>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="sub">Each card opens the project's own GitHub repository.</p>
+  <div class="pgrid">
+  {% assign projects = site.projects | sort: "order" %}
+  {% for p in projects %}
+    <a class="pcard k{{ forloop.index0 | modulo: 6 }}" href="{{ p.repo }}" target="_blank" rel="noopener">
+      <span class="num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.summary }}</p>
+      <span class="langs">{% assign langs = p.langs | split: ", " %}{% for l in langs %}<span class="lang">{{ l }}</span>{% endfor %}</span>
+    </a>
+  {% endfor %}
+  </div>
+</div></section>
+
+<section id="blog"><div class="wrap">
+  <h2>Blog</h2>
+  <p class="sub">Articles I publish on Medium.</p>
+  {% for post in site.posts limit: 6 %}
+  {% if post.external_url %}{% assign link = post.external_url %}{% else %}{% assign link = post.url | relative_url %}{% endif %}
+  <a class="post" href="{{ link }}"{% if post.external_url %} target="_blank" rel="noopener"{% endif %}><time>{{ post.date | date: "%Y-%m-%d" }}</time><div><h3>{{ post.title }}</h3><p>{{ post.summary | default: post.excerpt | strip_html | truncate: 160 }}</p>{% if post.external_url %}<span class="ext">Read on Medium</span>{% endif %}</div></a>
+  {% endfor %}
+  <p><a class="more" href="https://medium.com/@kudakamz10" target="_blank" rel="noopener">Read all my posts on Medium</a></p>
+</div></section>
+
+<section id="about" class="aboutband"><div class="wrap center">
+  <div class="avatar"><span>K</span><img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="Kuda" onerror="this.remove()"></div>
+  <p class="pill">Cloud Engineer · Cloud Security · Cloud Support</p>
+  <h2>Kelvin Kudakwashe Kamungeremu, known as Kuda</h2>
+  <p class="abt">Kuda holds a <b>BCom degree in Informatics, majoring in Information Systems</b>, is an <b>AWS Certified Cloud Practitioner</b> and has passed the <b>ISC2 Certified in Cybersecurity (CC) exam</b>. Kuda works across <b>cloud engineering, cloud security and cloud support</b>.</p>
+  <p class="abt">After completing a <b>six-month Andela Google Cloud program</b>, Kuda builds cloud infrastructure and security controls as code with <b>Terraform</b>: a hub-and-spoke <a href="#projects">Azure landing zone</a>, automated S3 remediation on AWS, and Key Vault secret rotation.</p>
+  <p class="abt">Every project is documented on GitHub and written up on the blog.</p>
+  <ul class="facts">
+    <li><b>Degree</b>BCom, Informatics (Information Systems)</li>
+    <li><b>Certified</b>AWS Cloud Practitioner</li>
+    <li><b>Program</b>Andela Google Cloud, 6 months</li>
+    <li><b>Focus</b>Terraform (IaC) on AWS and Azure</li>
+    <li><b>Languages and tools</b>HCL, Python, KQL, Linux, Docker</li>
+  </ul>
+  <p class="btns"><a class="btn lime" href="{{ '/cv.pdf' | relative_url }}">Download CV (PDF)</a><a class="btn ghost" href="mailto:kudakamz10@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/kelvin-kudakwashe/">LinkedIn</a></p>
+</div></section>
+
+<section id="certifications"><div class="wrap">
+  <h2>Certifications</h2>
+  <p class="sub">Credentials and training completed.</p>
+  <div class="pgrid">
+  {% for c in site.data.certifications %}
+    <div class="pcard ccard k{{ forloop.index | modulo: 6 }}">
+      <span class="issuer">{{ c.issuer }}</span>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.detail }}</p>
+      {% if c.link %}<a class="clink" href="{{ c.link }}" target="_blank" rel="noopener">{{ c.link_text }}</a>{% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</div></section>
+
+<section id="cv"><div class="wrap narrow">
+  <h2>CV timeline</h2>
+  <ul class="timeline">
+    <li><b>AWS S3 Exposure Remediation Pipeline</b><span>Terraform, Python, AWS Config, EventBridge, Lambda</span></li>
+    <li><b>Key Vault Secret Rotation Pipeline</b><span>Terraform, Python, Azure Functions</span></li>
+    <li><b>Azure Secure Landing Zone</b><span>Terraform, hub-and-spoke, NSGs, Log Analytics, KQL</span></li>
+    <li><b>Andela Google Cloud program</b><span>Six months of cloud training</span></li>
+    <li><b>ISC2 Certified in Cybersecurity (CC) exam passed</b><span>January 2025</span></li>
+    <li><b>AWS Certified Cloud Practitioner</b><span>Issued December 2022</span></li>
+    <li><b>BCom Informatics, Information Systems</b><span>Degree completed</span></li>
+  </ul>
+</div></section>

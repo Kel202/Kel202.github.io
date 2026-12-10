@@ -1,13 +1,23 @@
-title: Kuda
-description: Kuda: cloud engineer, cloud security and cloud support. Terraform projects on AWS and Azure, with write-ups.
-url: "https://Kel202.github.io"   # change if your username differs
+
+title: "Kuda"
+description: "Kuda: cloud engineer, cloud security and cloud support. Terraform projects on AWS and Azure, with write-ups."
+url: "https://Kel202.github.io"
 baseurl: ""
 markdown: kramdown
-plugins: [jekyll-feed, jekyll-seo-tag]
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
 collections:
   projects:
     output: false
+
 defaults:
-  - scope: { path: "", type: posts }
-    values: { layout: post }
-exclude: [README.md]
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
